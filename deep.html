@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آکادمی کد عمیق - پنل مدیریت</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.css">
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
+    </script>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #1a56db;
+            --accent-glow: #3b82f6;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #d97706;
+            --info: #0891b2;
+            --bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --text-secondary: #475569;
+            --border: #e2e8f0;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            --radius: 20px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+        }
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            direction: rtl;
+            transition: var(--transition);
+            min-height: 100vh;
+            font-weight: 400;
+            line-height: 1.7;
+            letter-spacing: 0.3px;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+        }
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 280px;
+            background: var(--primary);
+            color: white;
+            padding: 24px 0;
+            position: fixed;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            overflow-y: auto;
+            z-index: 100;
+            transition: var(--transition);
+            box-shadow: 4px 0 30px rgba(0, 0, 0, 0.2);
+        }
+        .sidebar .brand {
+            padding: 0 24px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 16px;
+        }
+        .sidebar .brand h2 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            font-family: var(--font);
+        }
+        .sidebar .brand h2 i {
+            color: var(--accent-glow);
+            margin-left: 10px;
+        }
+        .sidebar .brand small {
+            display: block;
+            font-size: 13px;
+            opacity: 0.5;
+            margin-top: 4px;
+            font-weight: 300;
+        }
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            padding: 14px 24px;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: var(--transition);
+            border-right: 3px solid transparent;
+            font-size: 14px;
+            font-weight: 500;
+            gap: 14px;
+            font-family: var(--font);
+        }
+        .sidebar nav a:hover,
+        .sidebar nav a.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.06);
+            border-right-color: var(--accent);
+        }
+        .sidebar nav a i {
+            width: 22px;
+            font-size: 16px;
+            text-align: center;
+        }
+        .sidebar nav a .badge-nav {
+            margin-right: auto;
+            background: var(--accent);
+            color: white;
+            font-size: 10px;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+        .sidebar .divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.06);
+            margin: 12px 20px;
+        }
+        .main {
+            margin-right: 280px;
+            flex: 1;
+            padding: 28px 32px 40px;
+            min-height: 100vh;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .topbar h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text);
+            font-family: var(--font);
+            letter-spacing: -0.5px;
+        }
+        .topbar h1 span {
+            color: var(--accent);
+        }
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-theme {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 14px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: var(--transition);
+            color: var(--text);
+        }
+        .btn-theme:hover {
+            border-color: var(--accent);
+            transform: rotate(20deg);
+        }
+        .status-chip {
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+            background: rgba(22, 163, 74, 0.15);
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(22, 163, 74, 0.2);
+            font-family: var(--font);
+        }
+        .status-chip .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse-dot 1.8s infinite;
+        }
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.4;
+                transform: scale(0.7);
+            }
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+        .stat-box {
+            background: var(--card-bg);
+            padding: 18px 22px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: default;
+        }
+        .stat-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(26, 86, 219, 0.12);
+        }
+        .stat-box.clickable {
+            cursor: pointer;
+        }
+        .stat-box.clickable:hover {
+            border-color: var(--accent);
+        }
+        .stat-box .icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: white;
+            flex-shrink: 0;
+        }
+        .stat-box .icon.blue {
+            background: linear-gradient(135deg, #1a56db, #1e40af);
+        }
+        .stat-box .icon.green {
+            background: linear-gradient(135deg, #16a34a, #15803d);
+        }
+        .stat-box .icon.orange {
+            background: linear-gradient(135deg, #d97706, #b45309);
+        }
+        .stat-box .icon.purple {
+            background: linear-gradient(135deg, #7c3aed, #6d28d9);
+        }
+        .stat-box .icon.contact {
+            background: linear-gradient(135deg, #0891b2, #0e7490);
+        }
+        .stat-box .info h3 {
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.2;
+            font-family: var(--font);
+        }
+        .stat-box .info p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin: 0;
+            font-weight: 400;
+        }
+        .stat-box .info .small-text {
+            font-size: 11px;
+            color: var(--accent);
+            font-weight: 600;
+        }
+        .charts-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+        .chart-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+        .chart-card h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            font-family: var(--font);
+        }
+        .chart-card canvas {
+            max-height: 200px;
+            width: 100% !important;
+        }
+        .toolbar {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 16px 24px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+        .toolbar .left {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+        .toolbar .left input {
+            padding: 10px 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+            background: var(--bg);
+            color: var(--text);
+            transition: var(--transition);
+            min-width: 220px;
+            flex: 1;
+            font-family: var(--font);
+        }
+        .toolbar .left input:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(26, 86, 219, 0.1);
+        }
+        .toolbar .left select {
+            padding: 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 13px;
+            cursor: pointer;
+            font-family: var(--font);
+        }
+        .toolbar .right {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            font-family: var(--font);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+        .btn:active {
+            transform: scale(0.96);
+        }
+        .btn-primary {
+            background: var(--accent);
+        }
+        .btn-primary:hover {
+            background: #1e40af;
+        }
+        .btn-success {
+            background: var(--success);
+        }
+        .btn-success:hover {
+            background: #15803d;
+        }
+        .btn-danger {
+            background: var(--danger);
+        }
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+        .btn-warning {
+            background: var(--warning);
+        }
+        .btn-warning:hover {
+            background: #b45309;
+        }
+        .btn-info {
+            background: var(--info);
+        }
+        .btn-info:hover {
+            background: #0e7490;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--text);
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(26, 86, 219, 0.06);
+        }
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 12px;
+        }
+        .btn-xs {
+            padding: 4px 10px;
+            font-size: 11px;
+            border-radius: 8px;
+        }
+        .table-wrap {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            font-family: var(--font);
+        }
+        table thead {
+            background: var(--primary);
+            color: white;
+        }
+        table th {
+            padding: 14px 18px;
+            text-align: right;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
+            transition: var(--transition);
+            position: relative;
+            font-size: 13.5px;
+            letter-spacing: 0.2px;
+        }
+        table th:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+        table th i {
+            margin-right: 6px;
+            font-size: 11px;
+            opacity: 0.5;
+        }
+        table td {
+            padding: 12px 18px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+            font-weight: 400;
+            font-size: 13px;
+        }
+        table tbody tr {
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        table tbody tr:hover {
+            background: rgba(26, 86, 219, 0.04);
+        }
+        table tbody tr.selected {
+            background: rgba(26, 86, 219, 0.08);
+            border-right: 3px solid var(--accent);
+        }
+        .badge {
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            font-family: var(--font);
+        }
+        .badge-success {
+            background: rgba(22, 163, 74, 0.15);
+            color: var(--success);
+        }
+        .badge-danger {
+            background: rgba(220, 38, 38, 0.15);
+            color: var(--danger);
+        }
+        .badge-warning {
+            background: rgba(217, 119, 6, 0.15);
+            color: var(--warning);
+        }
+        .badge-info {
+            background: rgba(8, 145, 178, 0.15);
+            color: var(--info);
+        }
+        .badge-primary {
+            background: rgba(26, 86, 219, 0.15);
+            color: var(--accent);
+        }
+        .row-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .row-actions .btn {
+            padding: 3px 10px;
+            font-size: 11px;
+            border-radius: 8px;
+        }
+        .status-bar {
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-family: var(--font);
+        }
+        .status-bar strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.25s ease;
+        }
+        .modal.show {
+            display: flex;
+        }
+        .modal-box {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 0;
+            width: 580px;
+            max-width: 94%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+            border: 1px solid var(--border);
+        }
+        .modal-box .head {
+            padding: 20px 28px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: var(--card-bg);
+            border-radius: var(--radius) var(--radius) 0 0;
+            z-index: 2;
+        }
+        .modal-box .head h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+            font-family: var(--font);
+        }
+        .modal-box .head .close {
+            font-size: 30px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            line-height: 1;
+        }
+        .modal-box .head .close:hover {
+            color: var(--danger);
+            transform: rotate(90deg);
+        }
+        .modal-box .body {
+            padding: 28px;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: var(--text);
+            font-family: var(--font);
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+            background: var(--bg);
+            color: var(--text);
+            transition: var(--transition);
+            font-family: var(--font);
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(26, 86, 219, 0.08);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+        .form-group .check-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .form-group .check-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+        .form-group .check-group label {
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+        .form-error {
+            color: var(--danger);
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+            font-family: var(--font);
+        }
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+        .toast {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 14px 32px;
+            border-radius: 14px;
+            color: white;
+            font-weight: 600;
+            z-index: 2000;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+            display: none;
+            font-size: 14px;
+            max-width: 90%;
+            animation: slideDown 0.3s ease;
+            font-family: var(--font);
+        }
+        .toast.success {
+            background: var(--success);
+        }
+        .toast.error {
+            background: var(--danger);
+        }
+        .toast.info {
+            background: var(--info);
+        }
+        .toast.show {
+            display: block;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+            font-family: var(--font);
+        }
+        .empty-state i {
+            font-size: 56px;
+            color: var(--border);
+            margin-bottom: 16px;
+            display: block;
+        }
+        .empty-state h3 {
+            color: var(--text);
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+        .report-section {
+            margin-bottom: 20px;
+            padding: 16px;
+            background: var(--bg);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        .report-section h3 {
+            color: var(--text);
+            margin-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            font-family: var(--font);
+        }
+        .report-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid var(--border);
+            font-family: var(--font);
+        }
+        .report-item:last-child {
+            border-bottom: none;
+        }
+        .report-top li {
+            padding: 8px 14px;
+            background: var(--card-bg);
+            margin-bottom: 6px;
+            border-radius: 8px;
+            border-right: 3px solid var(--accent);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font);
+        }
+        .contact-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 16px 0;
+        }
+        .contact-info .item {
+            background: var(--bg);
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .contact-info .item:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 16px rgba(26, 86, 219, 0.06);
+        }
+        .contact-info .item .icon-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(26, 86, 219, 0.1);
+            color: var(--accent);
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        .contact-info .item .label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            display: block;
+        }
+        .contact-info .item .value {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+            direction: ltr;
+            display: block;
+            margin-top: 2px;
+        }
+        .contact-info .item .value.rtl {
+            direction: rtl;
+        }
+        .contact-banner {
+            background: linear-gradient(135deg, var(--accent), #1e40af);
+            color: white;
+            padding: 18px 22px;
+            border-radius: 14px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .contact-banner i {
+            font-size: 28px;
+            opacity: 0.8;
+        }
+        .contact-banner .text h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+        .contact-banner .text p {
+            font-size: 13px;
+            opacity: 0.8;
+            margin: 0;
+        }
+        .edit-contact-btn {
+            margin-top: 12px;
+            text-align: left;
+        }
+        @media (max-width: 600px) {
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        @keyframes slideDown {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(40px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 70px;
+            }
+            .sidebar .brand h2,
+            .sidebar .brand small,
+            .sidebar nav a span {
+                display: none;
+            }
+            .sidebar nav a {
+                padding: 16px;
+                justify-content: center;
+            }
+            .sidebar nav a i {
+                margin: 0;
+                font-size: 20px;
+            }
+            .sidebar .divider {
+                margin: 8px 10px;
+            }
+            .main {
+                margin-right: 70px;
+                padding: 16px;
+            }
+            .charts-row {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .toolbar .left input {
+                min-width: unset;
+            }
+            .topbar {
+                flex-direction: column;
+                text-align: center;
+            }
+            .modal-box {
+                width: 96%;
+            }
+            table {
+                font-size: 12px;
+            }
+            table th,
+            table td {
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="toast" class="toast"></div>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <h2><i class="fas fa-code"></i>کد عمیق</h2>
+                <small>سیستم مدیریت هوشمند</small>
+            </div>
+            <nav>
+                <a href="#" class="active" data-module="students"><i class="fas fa-user-graduate"></i><span>هنرجویان</span><span class="badge-nav" id="navStudents">0</span></a>
+                <a href="#" data-module="teachers"><i class="fas fa-chalkboard-teacher"></i><span>اساتید</span><span class="badge-nav" id="navTeachers">0</span></a>
+                <a href="#" data-module="courses"><i class="fas fa-book"></i><span>دوره‌ها</span><span class="badge-nav" id="navCourses">0</span></a>
+                <a href="#" data-module="enrollments"><i class="fas fa-pen"></i><span>ثبت‌نام‌ها</span><span class="badge-nav" id="navEnrollments">0</span></a>
+                <a href="#" data-module="reports"><i class="fas fa-chart-bar"></i><span>گزارشات</span></a>
+                <div class="divider"></div>
+                <a href="#" data-module="contact"><i class="fas fa-phone"></i><span>ارتباط با ما</span></a>
+            </nav>
+        </aside>
+        <main class="main">
+            <div class="topbar">
+                <h1 id="pageTitle">مدیریت <span>هنرجویان</span></h1>
+                <div class="topbar-actions">
+                    <span class="status-chip"><span class="dot"></span> آنلاین</span>
+                    <button class="btn-theme" id="themeToggle" title="تغییر تم"><i class="fas fa-moon"></i></button>
+                    <button class="btn btn-outline btn-sm" id="refreshBtn"><i class="fas fa-sync"></i> تازه‌سازی</button>
+                </div>
+            </div>
+
+            <!-- ===== داشبورد با کارت تماس ===== -->
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-box"><div class="icon blue"><i class="fas fa-users"></i></div><div class="info"><h3 id="statStudents">0</h3><p>هنرجویان</p></div></div>
+                <div class="stat-box"><div class="icon green"><i class="fas fa-chalkboard-teacher"></i></div><div class="info"><h3 id="statTeachers">0</h3><p>اساتید</p></div></div>
+                <div class="stat-box"><div class="icon orange"><i class="fas fa-book"></i></div><div class="info"><h3 id="statCourses">0</h3><p>دوره‌ها</p></div></div>
+                <div class="stat-box"><div class="icon purple"><i class="fas fa-pen"></i></div><div class="info"><h3 id="statEnrollments">0</h3><p>ثبت‌نام‌ها</p></div></div>
+                <!-- ===== کارت تماس جدید ===== -->
+                <div class="stat-box clickable" onclick="showContact()">
+                    <div class="icon contact"><i class="fas fa-phone"></i></div>
+                    <div class="info">
+                        <h3>📞</h3>
+                        <p>تماس با ما</p>
+                        <span class="small-text">کلیک کنید</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-row">
+                <div class="chart-card"><h4>📊 توزیع ثبت‌نام‌ها</h4><canvas id="chartEnroll"></canvas></div>
+                <div class="chart-card"><h4>💰 درآمد ماهانه</h4><canvas id="chartIncome"></canvas></div>
+            </div>
+            <div class="toolbar">
+                <div class="left">
+                    <input type="text" id="txtSearch" placeholder="جستجو در همه فیلدها...">
+                    <select id="filterStatus"><option value="">همه وضعیت‌ها</option><option value="active">فعال</option><option value="inactive">غیرفعال</option></select>
+                    <button class="btn btn-primary btn-sm" id="searchBtn"><i class="fas fa-search"></i></button>
+                    <button class="btn btn-outline btn-sm" id="clearBtn"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="right">
+                    <button class="btn btn-success btn-sm" id="addBtn"><i class="fas fa-plus"></i> افزودن</button>
+                    <button class="btn btn-warning btn-sm" id="editBtn"><i class="fas fa-edit"></i> ویرایش</button>
+                    <button class="btn btn-danger btn-sm" id="deleteBtn"><i class="fas fa-trash"></i> حذف</button>
+                    <button class="btn btn-info btn-sm" id="reportBtn"><i class="fas fa-chart-pie"></i> گزارش</button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead id="tableHead"></thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+            <div class="status-bar">
+                <span id="statusText">آماده</span>
+                <span id="countText">تعداد: <strong>0</strong></span>
+            </div>
+        </main>
+    </div>
+    <div id="modal" class="modal">
+        <div class="modal-box">
+            <div class="head"><h2 id="modalTitle">افزودن</h2><span class="close" id="modalClose">&times;</span></div>
+            <div class="body" id="modalBody"></div>
+        </div>
+    </div>
+    <script>
+        (function() {
+            'use strict';
+
+            var CONTACT_DATA = {
+                academyName: 'آکادمی کد عمیق',
+                managerName: 'مهندس علی محمدی',
+                phone: '۰۲۱-۱۲۳۴-۵۶۷۸',
+                mobile: '۰۹۱۲-۱۲۳-۴۵۶۷',
+                email: 'info@deepcode.academy',
+                website: 'www.deepcode.academy',
+                address: 'تهران، خیابان آزادی، نبش خیابان ۲۰، پلاک ۱۵، طبقه ۳',
+                workingHours: 'شنبه تا چهارشنبه ۹:۰۰ تا ۱۸:۰۰'
+            };
+
+            var DATA = {
+                students: [
+                    { id: 1, firstName: 'علی', lastName: 'محمدی', nationalCode: '1234567890', phone: '09123456789',
+                        email: 'ali@mail.com', isActive: true },
+                    { id: 2, firstName: 'سارا', lastName: 'احمدی', nationalCode: '0987654321', phone: '09129876543',
+                        email: 'sara@mail.com', isActive: true },
+                    { id: 3, firstName: 'رضا', lastName: 'کریمی', nationalCode: '1122334455', phone: '09121112233',
+                        email: 'reza@mail.com', isActive: false },
+                    { id: 4, firstName: 'مریم', lastName: 'حسینی', nationalCode: '5566778899', phone: '09135556677',
+                        email: 'maryam@mail.com', isActive: true }
+                ],
+                teachers: [
+                    { id: 1, firstName: 'دکتر', lastName: 'محمدی', specialty: 'برنامه‌نویسی', phone: '09121234567',
+                        isFullTime: true },
+                    { id: 2, firstName: 'مهندس', lastName: 'حسینی', specialty: 'شبکه', phone: '09129876543',
+                        isFullTime: false }
+                ],
+                courses: [
+                    { id: 1, title: 'پایتون مقدماتی', teacherId: 1, capacity: 20, currentEnrollment: 8,
+                        startDate: '2025-01-01', endDate: '2025-03-01', price: 2500000 },
+                    { id: 2, title: 'جاوا اسکریپت', teacherId: 2, capacity: 15, currentEnrollment: 5,
+                        startDate: '2025-02-01', endDate: '2025-04-01', price: 3000000 }
+                ],
+                enrollments: [
+                    { id: 1, studentId: 1, courseId: 1, paidAmount: 2500000, isPaid: true, grade: 18,
+                        status: 'Completed' },
+                    { id: 2, studentId: 2, courseId: 2, paidAmount: 1500000, isPaid: false, grade: 0,
+                        status: 'Registered' },
+                    { id: 3, studentId: 3, courseId: 1, paidAmount: 2500000, isPaid: true, grade: 15,
+                        status: 'Completed' },
+                    { id: 4, studentId: 4, courseId: 2, paidAmount: 3000000, isPaid: true, grade: 19,
+                        status: 'Completed' }
+                ]
+            };
+
+            var currentModule = 'students';
+            var selectedId = null;
+            var allData = [];
+            var isEdit = false;
+            var sortCol = '';
+            var sortAsc = true;
+            var chartEnroll = null;
+            var chartIncome = null;
+
+            function $(id) { return document.getElementById(id); }
+
+            function toast(msg, type) {
+                var t = $('toast');
+                t.textContent = msg;
+                t.className = 'toast ' + (type || 'success') + ' show';
+                clearTimeout(t._timer);
+                t._timer = setTimeout(function() { t.classList.remove('show'); }, 3000);
+            }
+
+            function getDisplay(item) {
+                if (!item) return 'نامشخص';
+                if (item.firstName && item.lastName) return item.firstName + ' ' + item.lastName;
+                if (item.title) return item.title;
+                return 'کد ' + item.id;
+            }
+
+            function fmtDate(d) {
+                if (!d) return '-';
+                try { return new Date(d).toLocaleDateString('fa-IR'); } catch (e) { return d; }
+            }
+
+            function fmtCurrency(v) {
+                if (v == null) return '-';
+                return new Intl.NumberFormat('fa-IR').format(v) + ' ریال';
+            }
+
+            function colTitle(k) {
+                var map = {
+                    id: 'کد',
+                    firstName: 'نام',
+                    lastName: 'نام خانوادگی',
+                    nationalCode: 'کدملی',
+                    phone: 'تلفن',
+                    email: 'ایمیل',
+                    isActive: 'وضعیت',
+                    specialty: 'تخصص',
+                    isFullTime: 'نوع استخدام',
+                    title: 'عنوان',
+                    teacherId: 'استاد',
+                    capacity: 'ظرفیت',
+                    currentEnrollment: 'ثبت‌نامی‌ها',
+                    startDate: 'شروع',
+                    endDate: 'پایان',
+                    price: 'قیمت',
+                    studentId: 'هنرجو',
+                    courseId: 'دوره',
+                    paidAmount: 'مبلغ پرداختی',
+                    isPaid: 'پرداخت',
+                    grade: 'نمره',
+                    status: 'وضعیت'
+                };
+                return map[k] || k;
+            }
+
+            function fmtVal(key, val) {
+                if (val === null || val === undefined) return '-';
+                if (typeof val === 'boolean') return val ? '<span class="badge badge-success">فعال</span>' :
+                    '<span class="badge badge-danger">غیرفعال</span>';
+                if (key === 'isFullTime') return val ? '<span class="badge badge-primary">تمام وقت</span>' :
+                    '<span class="badge badge-warning">پاره وقت</span>';
+                if (key === 'isPaid') return val ? '<span class="badge badge-success">پرداخت شده</span>' :
+                    '<span class="badge badge-danger">پرداخت نشده</span>';
+                if (key === 'status') {
+                    var m = { Registered: 'badge-primary', Completed: 'badge-success', Dropped: 'badge-danger' };
+                    return '<span class="badge ' + (m[val] || 'badge-info') + '">' + val + '</span>';
+                }
+                if (key.includes('Date')) return fmtDate(val);
+                if (key === 'price' || key === 'paidAmount') return fmtCurrency(val);
+                if (key === 'teacherId') {
+                    var t = DATA.teachers.find(function(x) { return x.id === val; });
+                    return t ? getDisplay(t) : val;
+                }
+                if (key === 'studentId') {
+                    var s = DATA.students.find(function(x) { return x.id === val; });
+                    return s ? getDisplay(s) : val;
+                }
+                if (key === 'courseId') {
+                    var c = DATA.courses.find(function(x) { return x.id === val; });
+                    return c ? c.title : val;
+                }
+                if (typeof val === 'string' && val.length > 60) return val.substring(0, 60) + '…';
+                return val;
+            }
+
+            function getModuleTitle(m) {
+                var map = { students: 'هنرجو', teachers: 'استاد', courses: 'دوره', enrollments: 'ثبت‌نام' };
+                return map[m] || m;
+            }
+
+            function getModulePlural(m) {
+                var map = { students: 'هنرجویان', teachers: 'اساتید', courses: 'دوره‌ها', enrollments: 'ثبت‌نام‌ها' };
+                return map[m] || m;
+            }
+
+            function getData() { return DATA[currentModule] || []; }
+
+            function saveData(arr) { DATA[currentModule] = arr; }
+
+            function renderTable(data) {
+                var head = $('tableHead');
+                var body = $('tableBody');
+                if (!data || data.length === 0) {
+                    head.innerHTML = '';
+                    body.innerHTML =
+                        '<tr><td colspan="10" class="empty-state"><i class="fas fa-database"></i><h3>هیچ داده‌ای موجود نیست</h3><p>روی دکمه افزودن کلیک کنید</p></td></tr>';
+                    $('countText').innerHTML = 'تعداد: <strong>0</strong>';
+                    return;
+                }
+                var sample = data[0];
+                var cols = Object.keys(sample).filter(function(k) {
+                    return !(typeof sample[k] === 'object' && sample[k] !== null);
+                });
+                cols = cols.filter(function(k) { return !['teacher', 'student', 'course'].includes(k); });
+                head.innerHTML = cols.map(function(col) {
+                    var icon = '';
+                    if (sortCol === col) icon = sortAsc ? '<i class="fas fa-sort-up"></i>' :
+                        '<i class="fas fa-sort-down"></i>';
+                    else icon = '<i class="fas fa-sort" style="opacity:0.3;"></i>';
+                    return '<th data-col="' + col + '">' + colTitle(col) + ' ' + icon + '</th>';
+                }).join('') + '<th style="width:110px;text-align:center;">عملیات</th>';
+
+                if (sortCol) {
+                    data = data.slice().sort(function(a, b) {
+                        var va = a[sortCol] ?? '';
+                        var vb = b[sortCol] ?? '';
+                        if (typeof va === 'string') va = va.toLowerCase();
+                        if (typeof vb === 'string') vb = vb.toLowerCase();
+                        if (va < vb) return sortAsc ? -1 : 1;
+                        if (va > vb) return sortAsc ? 1 : -1;
+                        return 0;
+                    });
+                }
+                body.innerHTML = data.map(function(item) {
+                    var sel = (selectedId === item.id) ? 'selected' : '';
+                    return '<tr class="' + sel + '" data-id="' + item.id + '" onclick="window.selectRow(' + item.id +
+                        ')">' +
+                        cols.map(function(col) { return '<td>' + fmtVal(col, item[col]) + '</td>'; }).join('') +
+                        '<td><div class="row-actions"><button class="btn btn-primary btn-xs" onclick="event.stopPropagation();window.editRow(' +
+                        item.id + ')"><i class="fas fa-edit"></i></button><button class="btn btn-danger btn-xs" onclick="event.stopPropagation();window.deleteRow(' +
+                        item.id + ')"><i class="fas fa-trash"></i></button></div></td>' +
+                        '</tr>';
+                }).join('');
+
+                var ths = document.querySelectorAll('#tableHead th[data-col]');
+                ths.forEach(function(th) {
+                    th.addEventListener('click', function() {
+                        var col = th.dataset.col;
+                        if (sortCol === col) sortAsc = !sortAsc;
+                        else { sortCol = col;
+                            sortAsc = true; }
+                        renderTable(allData);
+                    });
+                });
+                $('countText').innerHTML = 'تعداد: <strong>' + data.length + '</strong>';
+            }
+
+            function loadData() {
+                try {
+                    var data = getData();
+                    allData = data;
+                    renderTable(data);
+                    $('statusText').textContent = 'ماژول: ' + getModulePlural(currentModule) + ' - ' + data.length +
+                        ' رکورد';
+                    updateStats();
+                    updateNavBadges();
+                    updateCharts();
+                } catch (e) { toast('خطا: ' + e.message, 'error'); }
+            }
+
+            function searchData() {
+                var kw = $('txtSearch').value.trim();
+                var filter = $('filterStatus').value;
+                if (!kw && !filter) { loadData(); return; }
+                var data = getData();
+                if (kw) {
+                    data = data.filter(function(item) {
+                        return JSON.stringify(item).toLowerCase().includes(kw.toLowerCase());
+                    });
+                }
+                if (filter === 'active') data = data.filter(function(item) { return item.isActive === true; });
+                else if (filter === 'inactive') data = data.filter(function(item) { return item.isActive === false; });
+                allData = data;
+                renderTable(data);
+                $('statusText').textContent = 'نتایج جستجو: ' + data.length + ' مورد';
+                if (data.length === 0) toast('نتیجه‌ای یافت نشد', 'info');
+            }
+
+            function selectRow(id) {
+                selectedId = id;
+                var rows = document.querySelectorAll('#tableBody tr');
+                rows.forEach(function(tr) {
+                    tr.classList.toggle('selected', parseInt(tr.dataset.id) === id);
+                });
+            }
+
+            function getSelected() {
+                return allData.find(function(d) { return d.id === selectedId; });
+            }
+
+            function getFormFields(module) {
+                var map = {
+                    students: [
+                        { name: 'firstName', label: 'نام', type: 'text', required: true },
+                        { name: 'lastName', label: 'نام خانوادگی', type: 'text', required: true },
+                        { name: 'nationalCode', label: 'کدملی', type: 'text', required: true, maxlength: 10 },
+                        { name: 'phone', label: 'تلفن', type: 'text' },
+                        { name: 'email', label: 'ایمیل', type: 'email' },
+                        { name: 'isActive', label: 'فعال', type: 'checkbox' }
+                    ],
+                    teachers: [
+                        { name: 'firstName', label: 'نام', type: 'text', required: true },
+                        { name: 'lastName', label: 'نام خانوادگی', type: 'text', required: true },
+                        { name: 'specialty', label: 'تخصص', type: 'text' },
+                        { name: 'phone', label: 'تلفن', type: 'text' },
+                        { name: 'email', label: 'ایمیل', type: 'email' },
+                        { name: 'isFullTime', label: 'تمام وقت', type: 'checkbox' }
+                    ],
+                    courses: [
+                        { name: 'title', label: 'عنوان', type: 'text', required: true },
+                        { name: 'description', label: 'توضیحات', type: 'textarea' },
+                        { name: 'teacherId', label: 'استاد', type: 'select', options: 'teachers', required: true },
+                        { name: 'capacity', label: 'ظرفیت', type: 'number', required: true },
+                        { name: 'startDate', label: 'تاریخ شروع', type: 'date', required: true },
+                        { name: 'endDate', label: 'تاریخ پایان', type: 'date', required: true },
+                        { name: 'price', label: 'قیمت', type: 'number' }
+                    ],
+                    enrollments: [
+                        { name: 'studentId', label: 'هنرجو', type: 'select', options: 'students', required: true },
+                        { name: 'courseId', label: 'دوره', type: 'select', options: 'courses', required: true },
+                        { name: 'paidAmount', label: 'مبلغ پرداختی', type: 'number' },
+                        { name: 'isPaid', label: 'پرداخت شده', type: 'checkbox' },
+                        { name: 'grade', label: 'نمره', type: 'number', min: 0, max: 20 },
+                        { name: 'status', label: 'وضعیت', type: 'select', options: ['Registered', 'Completed',
+                                'Dropped'
+                            ] }
+                    ]
+                };
+                return map[module] || [];
+            }
+
+            function showForm(existing) {
+                var fields = getFormFields(currentModule);
+                var title = isEdit ? 'ویرایش ' + getModuleTitle(currentModule) : 'افزودن ' + getModuleTitle(currentModule);
+                $('modalTitle').textContent = title;
+                var html = '';
+                for (var i = 0; i < fields.length; i++) {
+                    var f = fields[i];
+                    var val = existing ? (existing[f.name] ?? '') : '';
+                    if (f.type === 'checkbox') {
+                        var chk = existing ? (existing[f.name] ? 'checked' : '') : '';
+                        html += '<div class="form-group"><div class="check-group"><input type="checkbox" id="field_' + f
+                            .name + '" ' + chk + '><label for="field_' + f.name + '">' + f.label +
+                        '</label></div></div>';
+                        continue;
+                    }
+                    if (f.type === 'select') {
+                        var opts = '<option value="">-- انتخاب کنید --</option>';
+                        if (f.options === 'teachers') {
+                            DATA.teachers.forEach(function(t) {
+                                var sel = (existing && t.id == val) ? 'selected' : '';
+                                opts += '<option value="' + t.id + '" ' + sel + '>' + getDisplay(t) + '</option>';
+                            });
+                        } else if (f.options === 'students') {
+                            DATA.students.forEach(function(s) {
+                                var sel = (existing && s.id == val) ? 'selected' : '';
+                                opts += '<option value="' + s.id + '" ' + sel + '>' + getDisplay(s) + '</option>';
+                            });
+                        } else if (f.options === 'courses') {
+                            DATA.courses.forEach(function(c) {
+                                var sel = (existing && c.id == val) ? 'selected' : '';
+                                opts += '<option value="' + c.id + '" ' + sel + '>' + c.title + '</option>';
+                            });
+                        } else if (Array.isArray(f.options)) {
+                            f.options.forEach(function(opt) {
+                                var sel = (existing && opt == val) ? 'selected' : '';
+                                opts += '<option value="' + opt + '" ' + sel + '>' + opt + '</option>';
+                            });
+                        }
+                        html += '<div class="form-group"><label>' + f.label + (f.required ?
+                            ' <span style="color:red;">*</span>' : '') + '</label><select id="field_' + f.name +
+                            '" ' + (f.required ? 'required' : '') + '>' + opts + '</select></div>';
+                        continue;
+                    }
+                    var attrs = '';
+                    if (f.required) attrs += ' required';
+                    if (f.maxlength) attrs += ' maxlength="' + f.maxlength + '"';
+                    if (f.min !== undefined) attrs += ' min="' + f.min + '"';
+                    if (f.max !== undefined) attrs += ' max="' + f.max + '"';
+                    var tag = f.type === 'textarea' ? 'textarea' : 'input';
+                    var valAttr = f.type !== 'textarea' ? ' value="' + val + '"' : '';
+                    html += '<div class="form-group"><label>' + f.label + (f.required ? ' <span style="color:red;">*</span>' :
+                            '') + '</label>' +
+                        (tag === 'textarea' ? '<textarea id="field_' + f.name + '"' + attrs + '>' + val + '</textarea>' :
+                            '<input type="' + f.type + '" id="field_' + f.name + '"' + valAttr + attrs + '>') +
+                        '<div class="form-error" id="err_' + f.name + '"></div></div>';
+                }
+                html += '<div class="form-actions"><button class="btn btn-outline" onclick="window.closeModal()">انصراف</button><button class="btn btn-success" id="saveBtn"><i class="fas fa-save"></i> ' +
+                    (isEdit ? 'بروزرسانی' : 'ذخیره') + '</button></div>';
+                $('modalBody').innerHTML = html;
+                $('modal').classList.add('show');
+                $('saveBtn').addEventListener('click', saveForm);
+            }
+
+            function saveForm() {
+                var fields = getFormFields(currentModule);
+                var data = {};
+                var valid = true;
+                for (var i = 0; i < fields.length; i++) {
+                    var f = fields[i];
+                    var el = document.getElementById('field_' + f.name);
+                    if (!el) continue;
+                    if (f.type === 'checkbox') data[f.name] = el.checked;
+                    else if (f.type === 'number') data[f.name] = parseFloat(el.value) || 0;
+                    else data[f.name] = el.value.trim();
+                    var err = document.getElementById('err_' + f.name);
+                    if (err) err.style.display = 'none';
+                    if (f.required && !data[f.name]) {
+                        if (err) { err.textContent = 'این فیلد الزامی است';
+                            err.style.display = 'block'; }
+                        valid = false;
+                    }
+                    if (f.name === 'nationalCode' && data[f.name] && !/^\d{10}$/.test(data[f.name])) {
+                        if (err) { err.textContent = 'کدملی ۱۰ رقم است';
+                            err.style.display = 'block'; }
+                        valid = false;
+                    }
+                    if (f.type === 'email' && data[f.name] && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data[f.name])) {
+                        if (err) { err.textContent = 'ایمیل نامعتبر';
+                            err.style.display = 'block'; }
+                        valid = false;
+                    }
+                }
+                if (!valid) return;
+                try {
+                    var list = getData();
+                    if (isEdit) {
+                        data.id = selectedId;
+                        var idx = list.findIndex(function(d) { return d.id === selectedId; });
+                        if (idx !== -1) {
+                            list[idx] = Object.assign({}, list[idx], data);
+                            saveData(list);
+                            toast('ویرایش با موفقیت انجام شد', 'success');
+                        } else { toast('رکورد یافت نشد', 'error'); return; }
+                    } else {
+                        var maxId = list.length ? Math.max.apply(null, list.map(function(d) { return d.id; })) : 0;
+                        data.id = maxId + 1;
+                        if (currentModule === 'students') data.registrationDate = new Date().toISOString();
+                        if (currentModule === 'enrollments') data.enrollmentDate = new Date().toISOString();
+                        if (currentModule === 'courses') data.currentEnrollment = 0;
+                        list.push(data);
+                        saveData(list);
+                        toast('افزودن با موفقیت انجام شد', 'success');
+                    }
+                    closeModal();
+                    loadData();
+                } catch (e) { toast('خطا: ' + e.message, 'error'); }
+            }
+
+            function deleteRow(id) {
+                if (id) selectedId = id;
+                if (!selectedId) { toast('لطفاً یک ردیف انتخاب کنید', 'error'); return; }
+                if (!confirm('آیا از حذف این ' + getModuleTitle(currentModule) + ' مطمئن هستید؟')) return;
+                try {
+                    var list = getData();
+                    var idx = list.findIndex(function(d) { return d.id === selectedId; });
+                    if (idx !== -1) {
+                        list.splice(idx, 1);
+                        saveData(list);
+                        selectedId = null;
+                        loadData();
+                        toast('حذف با موفقیت انجام شد', 'success');
+                    } else { toast('رکورد یافت نشد', 'error'); }
+                } catch (e) { toast('خطا: ' + e.message, 'error'); }
+            }
+
+            function showContact() {
+                var c = CONTACT_DATA;
+                $('modalTitle').textContent = '📞 ارتباط با آکادمی کد عمیق';
+                $('modalBody').innerHTML =
+                    '<div class="contact-banner"><i class="fas fa-building"></i><div class="text"><h3>' + c
+                    .academyName + '</h3><p>مدیر: ' + c.managerName + '</p></div></div>' +
+                    '<div class="contact-info">' +
+                    '<div class="item"><div class="icon-circle"><i class="fas fa-phone"></i></div><span class="label">تلفن ثابت</span><span class="value rtl">' +
+                    c.phone + '</span></div>' +
+                    '<div class="item"><div class="icon-circle"><i class="fas fa-mobile-alt"></i></div><span class="label">موبایل</span><span class="value rtl">' +
+                    c.mobile + '</span></div>' +
+                    '<div class="item"><div class="icon-circle"><i class="fas fa-envelope"></i></div><span class="label">ایمیل</span><span class="value">' +
+                    c.email + '</span></div>' +
+                    '<div class="item"><div class="icon-circle"><i class="fas fa-globe"></i></div><span class="label">وب‌سایت</span><span class="value">' +
+                    c.website + '</span></div>' +
+                    '<div class="item" style="grid-column:1/3;"><div class="icon-circle"><i class="fas fa-map-marker-alt"></i></div><span class="label">آدرس</span><span class="value rtl">' +
+                    c.address + '</span></div>' +
+                    '<div class="item" style="grid-column:1/3;"><div class="icon-circle"><i class="fas fa-clock"></i></div><span class="label">ساعت کاری</span><span class="value rtl">' +
+                    c.workingHours + '</span></div>' +
+                    '</div>' +
+                    '<div style="display:flex;gap:12px;justify-content:center;margin-top:12px;flex-wrap:wrap;">' +
+                    '<a href="tel:' + c.phone.replace(/\s/g, '') +
+                    '" class="btn btn-success btn-sm"><i class="fas fa-phone"></i> تماس</a>' +
+                    '<a href="mailto:' + c.email +
+                    '" class="btn btn-primary btn-sm"><i class="fas fa-envelope"></i> ایمیل</a>' +
+                    '<a href="https://' + c.website + '" target="_blank" class="btn btn-info btn-sm"><i class="fas fa-globe"></i> وب‌سایت</a>' +
+                    '</div>' +
+                    '<div class="edit-contact-btn"><button class="btn btn-warning btn-sm" onclick="window.editContact()"><i class="fas fa-edit"></i> ویرایش اطلاعات</button></div>' +
+                    '<div class="form-actions"><button class="btn btn-outline" onclick="window.closeModal()">بستن</button></div>';
+                $('modal').classList.add('show');
+            }
+
+            function editContact() {
+                var c = CONTACT_DATA;
+                $('modalTitle').textContent = '✏️ ویرایش اطلاعات تماس';
+                $('modalBody').innerHTML =
+                    '<div class="form-group"><label>نام آکادمی</label><input type="text" id="edit_academyName" value="' +
+                    c.academyName + '"></div>' +
+                    '<div class="form-group"><label>نام مدیر</label><input type="text" id="edit_managerName" value="' + c
+                    .managerName + '"></div>' +
+                    '<div class="form-group"><label>تلفن ثابت</label><input type="text" id="edit_phone" value="' + c
+                    .phone + '"></div>' +
+                    '<div class="form-group"><label>موبایل</label><input type="text" id="edit_mobile" value="' + c
+                    .mobile + '"></div>' +
+                    '<div class="form-group"><label>ایمیل</label><input type="email" id="edit_email" value="' + c
+                    .email + '"></div>' +
+                    '<div class="form-group"><label>وب‌سایت</label><input type="text" id="edit_website" value="' + c
+                    .website + '"></div>' +
+                    '<div class="form-group"><label>آدرس</label><textarea id="edit_address" rows="2">' + c.address +
+                    '</textarea></div>' +
+                    '<div class="form-group"><label>ساعت کاری</label><input type="text" id="edit_workingHours" value="' +
+                    c.workingHours + '"></div>' +
+                    '<div class="form-actions"><button class="btn btn-outline" onclick="window.closeModal()">انصراف</button><button class="btn btn-success" id="saveContactBtn"><i class="fas fa-save"></i> ذخیره</button></div>';
+                $('modal').classList.add('show');
+                $('saveContactBtn').addEventListener('click', function() {
+                    CONTACT_DATA.academyName = $('edit_academyName').value.trim() || CONTACT_DATA.academyName;
+                    CONTACT_DATA.managerName = $('edit_managerName').value.trim() || CONTACT_DATA.managerName;
+                    CONTACT_DATA.phone = $('edit_phone').value.trim() || CONTACT_DATA.phone;
+                    CONTACT_DATA.mobile = $('edit_mobile').value.trim() || CONTACT_DATA.mobile;
+                    CONTACT_DATA.email = $('edit_email').value.trim() || CONTACT_DATA.email;
+                    CONTACT_DATA.website = $('edit_website').value.trim() || CONTACT_DATA.website;
+                    CONTACT_DATA.address = $('edit_address').value.trim() || CONTACT_DATA.address;
+                    CONTACT_DATA.workingHours = $('edit_workingHours').value.trim() || CONTACT_DATA.workingHours;
+                    toast('اطلاعات تماس با موفقیت بروزرسانی شد', 'success');
+                    closeModal();
+                });
+            }
+
+            function showReports() {
+                var students = DATA.students;
+                var teachers = DATA.teachers;
+                var courses = DATA.courses;
+                var enrollments = DATA.enrollments;
+                var totalIncome = 0;
+                enrollments.forEach(function(e) { if (e.isPaid) totalIncome += (e.paidAmount || 0); });
+                var active = students.filter(function(s) { return s.isActive; }).length;
+                var avgAge = students.length ? students.reduce(function(s, st) {
+                    if (st.birthDate) { var age = new Date().getFullYear() - new Date(st.birthDate).getFullYear(); return s +
+                            age; }
+                    return s;
+                }, 0) / students.length : 0;
+                var gradeMap = {};
+                enrollments.forEach(function(e) {
+                    if (e.grade > 0) {
+                        if (!gradeMap[e.studentId]) gradeMap[e.studentId] = [];
+                        gradeMap[e.studentId].push(e.grade);
+                    }
+                });
+                var top = Object.entries(gradeMap).map(function(entry) {
+                    var id = parseInt(entry[0]);
+                    var grades = entry[1];
+                    return { id: id, avg: grades.reduce(function(a, b) { return a + b; }, 0) / grades.length };
+                }).sort(function(a, b) { return b.avg - a.avg; }).slice(0, 5);
+                var topHtml = '';
+                if (top.length) {
+                    topHtml = '<ul class="report-top">';
+                    top.forEach(function(t, i) {
+                        var st = students.find(function(s) { return s.id === t.id; });
+                        var name = st ? getDisplay(st) : 'نامشخص';
+                        topHtml += '<li><strong>#' + (i + 1) + '</strong> ' + name +
+                            ' <span style="color:var(--accent);font-weight:700;">' + t.avg.toFixed(2) +
+                            '</span></li>';
+                    });
+                    topHtml += '</ul>';
+                } else { topHtml = '<p style="color:var(--text-secondary);">هنوز نمره‌ای ثبت نشده</p>'; }
+                $('modalTitle').textContent = '📊 گزارشات جامع';
+                $('modalBody').innerHTML =
+                    '<div class="report-section"><h3>📌 آمار کلی</h3><div class="report-item"><strong>هنرجویان:</strong> ' +
+                    students.length + ' نفر (فعال: ' + active + ')</div><div class="report-item"><strong>میانگین سن:</strong> ' +
+                    avgAge.toFixed(1) + ' سال</div><div class="report-item"><strong>اساتید:</strong> ' + teachers.length +
+                    ' نفر</div><div class="report-item"><strong>دوره‌ها:</strong> ' + courses.length +
+                    ' دوره</div><div class="report-item"><strong>ثبت‌نام‌ها:</strong> ' + enrollments.length +
+                    ' مورد</div><div class="report-item"><strong>کل درآمد:</strong> ' + fmtCurrency(totalIncome) +
+                    '</div></div><div class="report-section"><h3>🏆 هنرجویان برتر</h3>' + topHtml +
+                    '</div><div class="form-actions"><button class="btn btn-outline" onclick="window.closeModal()">بستن</button></div>';
+                $('modal').classList.add('show');
+            }
+
+            function closeModal() { $('modal').classList.remove('show'); }
+
+            function updateStats() {
+                $('statStudents').textContent = DATA.students.length;
+                $('statTeachers').textContent = DATA.teachers.length;
+                $('statCourses').textContent = DATA.courses.length;
+                $('statEnrollments').textContent = DATA.enrollments.length;
+            }
+
+            function updateNavBadges() {
+                $('navStudents').textContent = DATA.students.length;
+                $('navTeachers').textContent = DATA.teachers.length;
+                $('navCourses').textContent = DATA.courses.length;
+                $('navEnrollments').textContent = DATA.enrollments.length;
+            }
+
+            function updateCharts() {
+                var ctx1 = document.getElementById('chartEnroll').getContext('2d');
+                var ctx2 = document.getElementById('chartIncome').getContext('2d');
+                var courses = DATA.courses;
+                var enrolls = DATA.enrollments;
+                var labels = courses.map(function(c) { return c.title; });
+                var counts = courses.map(function(c) { return c.currentEnrollment || 0; });
+                if (chartEnroll) chartEnroll.destroy();
+                chartEnroll = new Chart(ctx1, {
+                    type: 'bar',
+                    data: { labels: labels, datasets: [{ label: 'تعداد ثبت‌نام', data: counts,
+                            backgroundColor: ['#1a56db', '#16a34a', '#d97706', '#7c3aed', '#0891b2'],
+                            borderRadius: 8 }] },
+                    options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+                });
+                var incomeData = courses.map(function(c) {
+                    var total = 0;
+                    enrolls.forEach(function(e) {
+                        if (e.courseId === c.id && e.isPaid) total += (e.paidAmount || 0);
+                    });
+                    return total;
+                });
+                if (chartIncome) chartIncome.destroy();
+                chartIncome = new Chart(ctx2, {
+                    type: 'doughnut',
+                    data: { labels: labels, datasets: [{ data: incomeData, backgroundColor: ['#1a56db',
+                                '#16a34a', '#d97706', '#7c3aed', '#0891b2'
+                            ] }] },
+                    options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+                });
+            }
+
+            function switchModule(module) {
+                if (module === 'contact') { showContact(); return; }
+                if (module === 'reports') { showReports(); return; }
+                currentModule = module;
+                var links = document.querySelectorAll('.sidebar nav a');
+                links.forEach(function(a) {
+                    a.classList.toggle('active', a.dataset.module === module);
+                });
+                $('pageTitle').innerHTML = 'مدیریت <span>' + getModulePlural(module) + '</span>';
+                $('txtSearch').value = '';
+                $('filterStatus').value = '';
+                sortCol = '';
+                sortAsc = true;
+                loadData();
+            }
+
+            function toggleTheme() {
+                var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+                document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+                $('themeToggle').innerHTML = dark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                $('searchBtn').addEventListener('click', searchData);
+                $('clearBtn').addEventListener('click', function() { $('txtSearch').value = '';
+                    $('filterStatus').value = '';
+                    loadData(); });
+                $('txtSearch').addEventListener('keypress', function(e) { if (e.key === 'Enter') searchData(); });
+                $('addBtn').addEventListener('click', function() { isEdit = false;
+                    selectedId = null;
+                    showForm(null); });
+                $('editBtn').addEventListener('click', function() {
+                    if (!selectedId) { toast('لطفاً یک ردیف انتخاب کنید', 'error'); return; }
+                    var d = getSelected();
+                    if (!d) { toast('داده‌ای یافت نشد', 'error'); return; }
+                    isEdit = true;
+                    showForm(d);
+                });
+                $('deleteBtn').addEventListener('click', function() { deleteRow(null); });
+                $('reportBtn').addEventListener('click', showReports);
+                $('refreshBtn').addEventListener('click', loadData);
+                $('modalClose').addEventListener('click', closeModal);
+                $('modal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+                $('themeToggle').addEventListener('click', toggleTheme);
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape') closeModal();
+                    if (e.ctrlKey && e.key === 'f') { e.preventDefault();
+                        $('txtSearch').focus(); }
+                });
+                document.querySelectorAll('.sidebar nav a[data-module]').forEach(function(a) {
+                    a.addEventListener('click', function(e) { e.preventDefault();
+                        switchModule(a.dataset.module); });
+                });
+                window.selectRow = selectRow;
+                window.editRow = function(id) {
+                    selectedId = id;
+                    var d = getSelected();
+                    if (d) { isEdit = true;
+                        showForm(d); } else toast('داده‌ای یافت نشد', 'error');
+                };
+                window.deleteRow = deleteRow;
+                window.closeModal = closeModal;
+                window.editContact = editContact;
+                window.showContact = showContact;
+                loadData();
+                console.log('🚀 آکادمی کد عمیق - با کارت تماس در داشبورد');
+            });
+        })();
+    </script>
+</body>
+</html>
